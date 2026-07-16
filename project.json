@@ -1,0 +1,21 @@
+{
+  "overview": "OsteoDetect AI is an early osteoporosis detection web app with medical scan simulations (CT, X-ray, MRI), AI-powered bone health chatbot, and risk assessment tools.",
+  "features": [
+    "3 medical scan types (CT, X-ray, MRI) with realistic animations",
+    "Scan results with bone density trajectory chart and risk factor radar",
+    "Disease-specific remedies for diet, exercise, and medical treatment",
+    "AI chatbot with 17-topic bone health engine and scan-aware responses",
+    "Risk assessment form with clinical data inputs",
+    "Education page on osteoporosis risk factors and prevention"
+  ],
+  "category": "health-app",
+  "tags": [
+    "medical",
+    "osteoporosis",
+    "bone-health",
+    "ai-chatbot",
+    "health",
+    "diagnosis"
+  ],
+  "last_updated": "2026-06-03T00:26:52.351Z"
+}

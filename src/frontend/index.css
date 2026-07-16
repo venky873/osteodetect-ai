@@ -1,0 +1,301 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Bricolage Grotesque (Display) ─────────────────────── */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Geist Mono (Mono) ──────────────────────────────────── */
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Figtree (Body) ─────────────────────────────────────── */
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree[wght].woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+
+    /* ── Core Palette: Deep Black + Light Green ── */
+    /* Background: near-black */
+    --background: 0.08 0.005 145;
+    /* Foreground: near-white */
+    --foreground: 0.95 0.01 145;
+
+    /* Cards: dark gray surface */
+    --card: 0.12 0.008 145;
+    --card-foreground: 0.95 0.01 145;
+
+    --popover: 0.13 0.008 145;
+    --popover-foreground: 0.95 0.01 145;
+
+    /* Primary: light green */
+    --primary: 0.82 0.18 145;
+    --primary-foreground: 0.07 0.02 145;
+
+    /* Secondary: dark green-tinted surface */
+    --secondary: 0.16 0.015 145;
+    --secondary-foreground: 0.82 0.12 145;
+
+    /* Muted: very dark surface */
+    --muted: 0.15 0.01 145;
+    --muted-foreground: 0.55 0.04 145;
+
+    /* Accent: medium green tint */
+    --accent: 0.18 0.025 145;
+    --accent-foreground: 0.82 0.18 145;
+
+    --destructive: 0.65 0.22 22;
+    --destructive-foreground: 0.98 0 0;
+
+    /* Borders: subtle green-tinted dark lines */
+    --border: 0.22 0.02 145;
+    --input: 0.18 0.015 145;
+    --ring: 0.82 0.18 145;
+
+    /* Classification colors */
+    --normal: 0.82 0.18 145;
+    --normal-bg: 0.12 0.025 145;
+    --normal-text: 0.82 0.18 145;
+
+    --osteopenia: 0.78 0.17 70;
+    --osteopenia-bg: 0.12 0.025 70;
+    --osteopenia-text: 0.78 0.17 70;
+
+    --osteoporosis: 0.65 0.22 22;
+    --osteoporosis-bg: 0.12 0.025 22;
+    --osteoporosis-text: 0.65 0.22 22;
+
+    /* Charts: greens */
+    --chart-1: 0.82 0.18 145;
+    --chart-2: 0.72 0.15 155;
+    --chart-3: 0.78 0.17 70;
+    --chart-4: 0.65 0.22 22;
+    --chart-5: 0.62 0.14 200;
+
+    /* Sidebar */
+    --sidebar: 0.1 0.008 145;
+    --sidebar-foreground: 0.95 0.01 145;
+    --sidebar-primary: 0.82 0.18 145;
+    --sidebar-primary-foreground: 0.07 0.02 145;
+    --sidebar-accent: 0.15 0.015 145;
+    --sidebar-accent-foreground: 0.82 0.12 145;
+    --sidebar-border: 0.22 0.02 145;
+    --sidebar-ring: 0.82 0.18 145;
+  }
+
+  /* We use a single dark theme — no light mode toggle needed */
+  .dark {
+    --background: 0.08 0.005 145;
+    --foreground: 0.95 0.01 145;
+
+    --card: 0.12 0.008 145;
+    --card-foreground: 0.95 0.01 145;
+
+    --popover: 0.13 0.008 145;
+    --popover-foreground: 0.95 0.01 145;
+
+    --primary: 0.82 0.18 145;
+    --primary-foreground: 0.07 0.02 145;
+
+    --secondary: 0.16 0.015 145;
+    --secondary-foreground: 0.82 0.12 145;
+
+    --muted: 0.15 0.01 145;
+    --muted-foreground: 0.55 0.04 145;
+
+    --accent: 0.18 0.025 145;
+    --accent-foreground: 0.82 0.18 145;
+
+    --destructive: 0.65 0.22 22;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.22 0.02 145;
+    --input: 0.18 0.015 145;
+    --ring: 0.82 0.18 145;
+
+    --chart-1: 0.82 0.18 145;
+    --chart-2: 0.72 0.15 155;
+    --chart-3: 0.78 0.17 70;
+    --chart-4: 0.65 0.22 22;
+    --chart-5: 0.62 0.14 200;
+
+    --sidebar: 0.1 0.008 145;
+    --sidebar-foreground: 0.95 0.01 145;
+    --sidebar-primary: 0.82 0.18 145;
+    --sidebar-primary-foreground: 0.07 0.02 145;
+    --sidebar-accent: 0.15 0.015 145;
+    --sidebar-accent-foreground: 0.82 0.12 145;
+    --sidebar-border: 0.22 0.02 145;
+    --sidebar-ring: 0.82 0.18 145;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    background-color: oklch(0.08 0.005 145);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+/* ─── Scan Animation Keyframes ──────────────────────────── */
+@keyframes xray-sweep {
+  0%   { transform: translateY(-4px); opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 1; }
+  100% { transform: translateY(calc(var(--scan-height, 400px) + 4px)); opacity: 0; }
+}
+
+@keyframes ct-ring-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes ct-ring-spin-reverse {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+
+@keyframes ct-crosshair-h {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(60px); }
+}
+
+@keyframes ct-crosshair-v {
+  0%, 100% { transform: translateX(0); }
+  50%       { transform: translateX(60px); }
+}
+
+@keyframes mri-band-sweep {
+  0%   { top: -8px; opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: 1; }
+  100% { top: calc(var(--scan-height, 400px) + 8px); opacity: 0; }
+}
+
+@keyframes mri-magnetic-wave {
+  0%   { transform: scaleX(1) translateY(0); opacity: 0.7; }
+  50%  { transform: scaleX(1.04) translateY(-3px); opacity: 1; }
+  100% { transform: scaleX(1) translateY(0); opacity: 0.7; }
+}
+
+@keyframes mri-field-pulse {
+  0%, 100% { opacity: 0.15; }
+  50%       { opacity: 0.45; }
+}
+
+@keyframes scan-data-flicker {
+  0%, 100% { opacity: 1; }
+  20%       { opacity: 0.6; }
+  40%       { opacity: 1; }
+  60%       { opacity: 0.4; }
+  80%       { opacity: 0.9; }
+}
+
+@keyframes corner-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+@keyframes progress-glow {
+  0%, 100% { box-shadow: 0 0 6px currentColor; }
+  50%       { box-shadow: 0 0 18px currentColor, 0 0 32px currentColor; }
+}
+
+@keyframes green-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%       { opacity: 1; transform: scale(1.02); }
+}
+
+@layer utilities {
+  /* Classification badge utilities */
+  .badge-normal {
+    background-color: oklch(var(--normal-bg));
+    color: oklch(var(--normal-text));
+    border: 1px solid oklch(var(--normal) / 0.4);
+  }
+  .badge-osteopenia {
+    background-color: oklch(var(--osteopenia-bg));
+    color: oklch(var(--osteopenia-text));
+    border: 1px solid oklch(var(--osteopenia) / 0.4);
+  }
+  .badge-osteoporosis {
+    background-color: oklch(var(--osteoporosis-bg));
+    color: oklch(var(--osteoporosis-text));
+    border: 1px solid oklch(var(--osteoporosis) / 0.4);
+  }
+
+  .text-normal { color: oklch(var(--normal)); }
+  .text-osteopenia { color: oklch(var(--osteopenia)); }
+  .text-osteoporosis { color: oklch(var(--osteoporosis)); }
+
+  .bg-normal { background-color: oklch(var(--normal-bg)); }
+  .bg-osteopenia { background-color: oklch(var(--osteopenia-bg)); }
+  .bg-osteoporosis { background-color: oklch(var(--osteoporosis-bg)); }
+
+  /* Gradient mesh backgrounds — dark with green shimmer */
+  .mesh-bg {
+    background-color: oklch(0.08 0.005 145);
+    background-image:
+      radial-gradient(at 15% 25%, oklch(0.82 0.18 145 / 0.06) 0px, transparent 55%),
+      radial-gradient(at 85% 75%, oklch(0.72 0.15 155 / 0.05) 0px, transparent 55%),
+      radial-gradient(at 60% 10%, oklch(0.82 0.18 145 / 0.03) 0px, transparent 50%);
+  }
+
+  .glass-card {
+    background: oklch(0.12 0.01 145 / 0.88);
+    backdrop-filter: blur(16px);
+    border: 1px solid oklch(0.82 0.18 145 / 0.2);
+  }
+
+  /* Smooth scrollbar */
+  .custom-scroll::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scroll::-webkit-scrollbar-thumb {
+    background-color: oklch(0.82 0.18 145 / 0.2);
+    border-radius: 2px;
+  }
+  .custom-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: oklch(0.82 0.18 145 / 0.4);
+  }
+
+  /* Green glow utility */
+  .glow-green {
+    box-shadow: 0 0 20px oklch(0.82 0.18 145 / 0.25), 0 0 60px oklch(0.82 0.18 145 / 0.08);
+  }
+
+  .glow-green-sm {
+    box-shadow: 0 0 8px oklch(0.82 0.18 145 / 0.3), 0 0 20px oklch(0.82 0.18 145 / 0.1);
+  }
+}

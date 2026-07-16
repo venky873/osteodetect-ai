@@ -1,0 +1,39 @@
+// Version: 1.0.0
+type Data__80296667<K, V> =
+  {var count : Nat__1040412405; kvs : [var ?(K, V)]};
+type Internal__41346355<K, V> =
+  {children : [var ?Node__1000929467<K, V>]; data : Data__80296667<K, V>};
+type Leaf__712614010<K, V> = {data : Data__80296667<K, V>};
+type Nat__1040412405 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__1000929467<K, V> =
+  {#internal : Internal__41346355<K, V>; #leaf : Leaf__712614010<K, V>};
+type PatientRecord__814113026 =
+  {
+    activityLevel : Text;
+    age : Nat;
+    alcohol : Bool;
+    bmi : Float;
+    calcium : Float;
+    classification : Text;
+    familyHistory : Bool;
+    fractureProbability : Float;
+    gender : Text;
+    id : Nat;
+    name : Text;
+    recommendations : Recommendations__103611403;
+    riskScore : Float;
+    smoking : Bool;
+    tScore : Float;
+    timestamp : Int;
+    vitaminD : Float
+  };
+type Recommendations__103611403 = [Text];
+actor {
+  stable var recordCounter : Nat;
+  stable records :
+    {
+      var root : Node__1000929467<Nat, PatientRecord__814113026>;
+      var size : Nat__1040412405
+    }
+};

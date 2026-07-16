@@ -1,0 +1,38 @@
+type Recommendations = vec text;
+type PatientRecord = 
+ record {
+   activityLevel: text;
+   age: nat;
+   alcohol: bool;
+   bmi: float64;
+   calcium: float64;
+   classification: text;
+   familyHistory: bool;
+   fractureProbability: float64;
+   gender: text;
+   id: nat;
+   name: text;
+   recommendations: Recommendations;
+   riskScore: float64;
+   smoking: bool;
+   tScore: float64;
+   timestamp: int;
+   vitaminD: float64;
+ };
+service : {
+  deleteRecord: (id: nat) -> (bool);
+  getPatientRecords: () -> (vec PatientRecord) query;
+  getRecordById: (id: nat) -> (opt PatientRecord) query;
+  getStats: () ->
+   (record {
+      averageRiskScore: float64;
+      normalCount: nat;
+      osteopeniaCount: nat;
+      osteoporosisCount: nat;
+      recordCount: nat;
+    }) query;
+  submitAssessment: (name: text, age: nat, gender: text, bmi: float64,
+   vitaminD: float64, calcium: float64, tScore: float64, familyHistory: 
+   bool, smoking: bool, alcohol: bool, rawActivityLevel: text) ->
+   (PatientRecord);
+}
